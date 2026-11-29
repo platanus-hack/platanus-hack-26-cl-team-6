@@ -1,6 +1,6 @@
-// TypeScript port of jev-swarm/monitor.py:build_state, for the demo excerpt.
+// TypeScript port of swarm-eval/monitor.py:build_state, for the demo excerpt.
 // The excerpt ends before the first Haiku ledger snapshot, so no ledger section is needed:
-// with no edits, this rebuilds exactly the input Jev scored in the recorded run.
+// with no edits, this rebuilds exactly the input System One scored in the recorded run.
 
 import demo from "@/data/demo.json";
 

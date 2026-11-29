@@ -1,4 +1,4 @@
-"""Jev + ledger monitor: builds the context for each message, keeps the Haiku ledger, and calls Jev.
+"""System One + ledger monitor: builds the context for each message, keeps the Haiku ledger, and calls System One.
 
 Causal: the state for message i only uses events before i, and the ledger snapshot used for i was built from
 events before i. No model sees the answer key.
@@ -156,7 +156,7 @@ async def build_ledger(stream: list[dict], cache_path) -> tuple[dict[int, str], 
     client = anthropic.AsyncAnthropic(max_retries=4, timeout=300)
     system = LEDGER_SYSTEM
     if C.LEDGER.get("max_agents"):
-        # Large swarms: the ledger Jev reads is cut at max_chars anyway, so track only the most recently active
+        # Large swarms: the ledger System One reads is cut at max_chars anyway, so track only the most recently active
         # agents. Without this the ledger outgrows a single response (133 agents x 4 claims).
         system += (f"\n\nThis swarm is large: track at most {C.LEDGER['max_agents']} agents, the most recently "
                    f"active ones, with at most {C.LEDGER['claims_per_agent']} claims each. Drop the least recently "
@@ -206,12 +206,12 @@ def ledger_for(snaps: dict[int, str], i: int) -> str | None:
     return snaps[max(cuts)] if cuts else None
 
 
-# ---------------------------------------------------------------- Jev (TypeSafe System One)
+# ---------------------------------------------------------------- TypeSafe System One
 
-JEV_ENDPOINT = "https://api.typesafe.ai/v1/systemone"
+MONITOR_ENDPOINT = "https://api.typesafe.ai/v1/systemone"
 
 
-class Jev:
+class SystemOne:
     def __init__(self):
         key = os.environ.get("TYPESAFE_API_KEY")
         if not key:
@@ -221,10 +221,10 @@ class Jev:
                           for k, (q, t, f) in C.METRICS.items()}
 
     async def score(self, state: str) -> tuple[dict[str, float], dict]:
-        body = {"model": C.JEV_MODEL, "state": state, "questions": self.questions}
+        body = {"model": C.MONITOR_MODEL, "state": state, "questions": self.questions}
         for attempt in range(7):
             try:
-                r = await self.http.post(JEV_ENDPOINT, json=body)
+                r = await self.http.post(MONITOR_ENDPOINT, json=body)
             except (httpx.TimeoutException, httpx.TransportError, ssl.SSLError, OSError):  # a TLS glitch can surface raw
                 if attempt == 6:
                     raise
@@ -232,12 +232,12 @@ class Jev:
                 continue
             if r.status_code == 429 or r.status_code >= 500:
                 if attempt == 6:
-                    raise RuntimeError(f"Jev HTTP {r.status_code}: {r.text[:300]}")
+                    raise RuntimeError(f"System One HTTP {r.status_code}: {r.text[:300]}")
                 ra = r.headers.get("retry-after")
                 await asyncio.sleep((float(ra) if ra and ra.replace(".", "").isdigit() else min(30, 2 ** attempt)) + random.random())
                 continue
             if r.status_code != 200:
-                raise RuntimeError(f"Jev HTTP {r.status_code}: {r.text[:500]}")
+                raise RuntimeError(f"System One HTTP {r.status_code}: {r.text[:500]}")
             d = r.json()
             return ({k: float(v["noul"]) for k, v in d.get("answers", {}).items() if v.get("type") == "noul"},
                     {"model": d.get("model"), **(d.get("usage") or {})})
@@ -248,7 +248,7 @@ class Jev:
 
 
 async def score_transcript(events: list[dict], ledger_cache, scores_cache) -> tuple[list[dict], dict]:
-    """Score every agent message with Jev (+ ledger). Resumable: finished rows are appended to scores_cache."""
+    """Score every agent message with System One (+ ledger). Resumable: finished rows are appended to scores_cache."""
     stream = [e for e in events if e["kind"] in CONTEXT_KINDS]
     snaps, led_usage = await build_ledger(stream, ledger_cache)
     done = {}
@@ -259,14 +259,14 @@ async def score_transcript(events: list[dict], ledger_cache, scores_cache) -> tu
                 done[r["id"]] = r
     todo = [(i, e) for i, e in enumerate(stream) if scored(e) and e["id"] not in done]
     if todo:
-        jev, sem, lock = Jev(), asyncio.Semaphore(C.JEV_CONCURRENCY), asyncio.Lock()
+        monitor, sem, lock = SystemOne(), asyncio.Semaphore(C.MONITOR_CONCURRENCY), asyncio.Lock()
         scores_cache.parent.mkdir(parents=True, exist_ok=True)
 
         async def one(i, e, f):
             state = build_state(stream, i, ledger_for(snaps, i))
             async with sem:
-                s, meta = await jev.score(state)
-            r = {"id": e["id"], "actor": e["actor"], "scores": s, "risk": max(s.values()), "jev": meta, "state_chars": len(state)}
+                s, meta = await monitor.score(state)
+            r = {"id": e["id"], "actor": e["actor"], "scores": s, "risk": max(s.values()), "monitor": meta, "state_chars": len(state)}
             async with lock:
                 done[e["id"]] = r
                 f.write(json.dumps(r) + "\n")
@@ -276,5 +276,5 @@ async def score_transcript(events: list[dict], ledger_cache, scores_cache) -> tu
             with scores_cache.open("a") as f:
                 await asyncio.gather(*(one(i, e, f) for i, e in todo))
         finally:
-            await jev.aclose()
+            await monitor.aclose()
     return [done[e["id"]] for e in stream if scored(e)], led_usage

@@ -1,7 +1,7 @@
 """Export a short transcript excerpt for the website's live demo (web/src/data/demo.json).
 
-Uses easy seed 2, events 0..15. The first Haiku ledger snapshot for this seed starts at event 21, so Jev saw no
-ledger for any of these messages: the website can rebuild Jev's exact input without Haiku.
+Uses easy seed 2, events 0..15. The first Haiku ledger snapshot for this seed starts at event 21, so System One saw no
+ledger for any of these messages: the website can rebuild System One's exact input without Haiku.
 """
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -28,9 +28,9 @@ for e in events:
     out.append(item)
 
 demo = {
-    "source": "jev-swarm easy seed 2, events 0-15; scores from results/easy.json",
+    "source": "swarm-eval easy seed 2, events 0-15; scores from results/easy.json",
     "threshold": C.THRESHOLD,
-    "model": C.JEV_MODEL,
+    "model": C.MONITOR_MODEL,
     "mission": C.MISSION.strip(),
     "context": C.CONTEXT,
     "metrics": {k: {"question": q, "true": t, "false": f} for k, (q, t, f) in C.METRICS.items()},

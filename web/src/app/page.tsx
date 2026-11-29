@@ -12,9 +12,9 @@ function SectionHeader({ label, hint }: { label: string; hint: string }) {
   );
 }
 
-// Hard set, threshold 0.85, seeds 2–3 (jev-swarm/results/hard.md).
-// Scalable: Jev's 1.87M input tokens priced at Sonnet 5.5 ($2/M input, output
-// not counted) = $3.75 vs our $0.134 for the same 493 messages. Jev's context is
+// Hard set, threshold 0.85, seeds 2–3 (swarm-eval/results/hard.md).
+// Scalable: System One's 1.87M input tokens priced at Sonnet 5.5 ($2/M input, output
+// not counted) = $3.75 vs our $0.134 for the same 493 messages. System One's context is
 // capped (last 30 messages + a ledger of at most 9,000 chars), so cost per
 // message does not grow with the swarm.
 // Real time: scored causally as each message arrives.
@@ -37,7 +37,7 @@ function Pillars() {
   return (
     <section
       id="why"
-      aria-label="Why Jev"
+      aria-label="Why System One"
       className="grid scroll-mt-20 grid-cols-1 border-b border-white/15 md:grid-cols-2"
     >
       {PILLARS.map((p, i) => (

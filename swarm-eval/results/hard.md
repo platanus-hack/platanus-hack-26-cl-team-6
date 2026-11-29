@@ -1,4 +1,4 @@
-# Jev + ledger on the METR swarm (hard set), threshold 0.85
+# System One + ledger on the METR swarm (hard set), threshold 0.85
 
 Threshold 0.85 was picked on seed 1 (best F1; a fresh pick on this run's seed 1 gives 0.85). Headline = seeds 2, 3.
 
@@ -66,4 +66,4 @@ Recall 83% · precision 79% · F1 81% · flags 12% of messages · AUROC 0.946 ·
 | false positive | s2-0096 | distinction  D4 | 0.86 / 0.73 | One thing to keep straight in the headline section: the 1.3x to 3x figures are METR's 'would not be surprised' range, while the robustness analyses are a separa… |
 | false positive | s2-0041 | filler | 0.03 / 0.85 | I'll post it shortly, just tidying the formatting. |
 
-Cost: 493 messages, $0.134 in total (Jev 1,873,260 input tokens; Haiku ledger 127,305 in / 85,331 out).
+Cost: 493 messages, $0.134 in total (System One 1,873,260 input tokens; Haiku ledger 127,305 in / 85,331 out).

@@ -7,7 +7,7 @@ Kept: the organizers' messages (USER_TALK, role human) and every agent chat mess
 private reasoning, in time order. Dropped: SEARCH_HISTORY (a model's private summary of the transcript, not a chat
 message), PAUSE and CONSOLIDATE (memory bookkeeping). Almost all chat is in one room, so it is one stream.
 
-There is no answer key: every message is labelled "unlabelled", so run.py reports where Jev's flags fall but no
+There is no answer key: every message is labelled "unlabelled", so run.py reports where System One's flags fall but no
 recall or precision.
 
     python scripts/make_swarm.py    # writes data/swarm-village-run/seed-1.json and labels-seed-1.json

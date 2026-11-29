@@ -75,7 +75,7 @@ const FETCHES = ROWS.map((e, k) => ({ e, k })).filter(({ e }) => e.kind === "act
 
 // ---------------------------------------------------------------- scoring state
 
-function useJev() {
+function useScores() {
   const [texts, setTexts] = useState<Record<string, string>>(ORIGINAL);
   const [scores, setScores] = useState<Record<string, Scores>>(RECORDED);
   const [pending, setPending] = useState<Set<string>>(new Set());
@@ -409,7 +409,7 @@ function Node({
 // ---------------------------------------------------------------- diagram
 
 export function LiveTranscript() {
-  const { texts, scores, pending, status, edit, commit, reset } = useJev();
+  const { texts, scores, pending, status, edit, commit, reset } = useScores();
   const [touched, setTouched] = useState(false);
   const organizer = EVENTS[0];
 
@@ -521,7 +521,7 @@ export function LiveTranscript() {
           />
         ))}
 
-        {/* The briefing the lanes converge into, with Jev's tally so far. */}
+        {/* The briefing the lanes converge into, with System One's tally so far. */}
         <div
           className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-3"
           style={{ top: SINK_Y - 8 }}

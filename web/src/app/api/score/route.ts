@@ -1,9 +1,9 @@
-// Live Jev scoring for the hero demo.
+// Live System One scoring for the hero demo.
 // The client sends only its edits ({event id: new text}) and which events to re-score.
 // The transcript, mission and questions stay server-side, so this endpoint can only score the demo excerpt.
 
 import demo from "@/data/demo.json";
-import { buildState, type DemoEvent } from "@/lib/jev-state";
+import { buildState, type DemoEvent } from "@/lib/monitor-state";
 
 const ENDPOINT = "https://api.typesafe.ai/v1/systemone";
 const MAX_EDIT_CHARS = 4000;
@@ -30,7 +30,7 @@ async function score(key: string, state: string) {
       await new Promise((ok) => setTimeout(ok, 500 * 2 ** attempt));
       continue;
     }
-    if (!r.ok) throw new Error(`Jev HTTP ${r.status}`);
+    if (!r.ok) throw new Error(`System One HTTP ${r.status}`);
     const d = (await r.json()) as {
       answers?: Record<string, { type: string; noul: number }>;
     };
@@ -40,7 +40,7 @@ async function score(key: string, state: string) {
         .map(([k, v]) => [k, Number(v.noul)]),
     ) as Record<string, number>;
   }
-  throw new Error("Jev unavailable");
+  throw new Error("System One unavailable");
 }
 
 export async function POST(req: Request) {

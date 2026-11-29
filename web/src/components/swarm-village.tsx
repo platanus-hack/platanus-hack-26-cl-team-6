@@ -4,12 +4,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useCanvasAnimation } from "./use-animation";
 
 // AI Village's Swarm Village: 133 GLM 5.3 Flash agents in one shared chat for
-// 24 hours (Aug 29-30 2026), with Jev's real scores on every message
-// (jev-swarm/scripts/export_run.py --dataset swarm). Each dot is an agent,
-// grouped by the Greek letter in its name. An agent whose latest message Jev
+// 24 hours (Aug 29-30 2026), with System One's real scores on every message
+// (swarm-eval/scripts/export_run.py --dataset swarm). Each dot is an agent,
+// grouped by the Greek letter in its name. An agent whose latest message System One
 // flags moves to the centre for a while. There is no answer key, so flags are
-// Jev's verdicts, not confirmed errors. The dataset's terms forbid
-// redistribution, so the site ships only Jev's scores and who-named-whom
+// System One's verdicts, not confirmed errors. The dataset's terms forbid
+// redistribution, so the site ships only System One's scores and who-named-whom
 // timing, never message text.
 
 const ORANGE = "#ff5a1f";
@@ -433,7 +433,7 @@ function Village({ M }: { M: Model }) {
           <p className="mt-auto text-[11px] leading-relaxed text-white/35">
             A real run: AI Village&apos;s Swarm Village, 133 copies of GLM 5.3 Flash in one chat for 24
             hours (Aug 29–30, 2026). Each dot is an agent, grouped by the Greek letter in its name. Only
-            Jev&apos;s scores are shown; the messages belong to AI Village.
+            System One&apos;s scores are shown; the messages belong to AI Village.
           </p>
         </aside>
 
@@ -450,7 +450,7 @@ function Village({ M }: { M: Model }) {
           <canvas
             ref={ref}
             role="img"
-            aria-label="133 AI agents grouped by name. Agents whose latest message Jev flags move to the centre."
+            aria-label="133 AI agents grouped by name. Agents whose latest message System One flags move to the centre."
             className="absolute inset-0 h-full w-full"
           />
           {M.groups.map((g, i) => {
@@ -493,7 +493,7 @@ function Village({ M }: { M: Model }) {
                 <>
                   {M.flagged[hm] && (
                     <p className="mt-2 text-xs font-medium" style={{ color: ORANGE }}>
-                      Flagged by Jev
+                      Flagged by System One
                     </p>
                   )}
                   <div className="mt-3 flex flex-col gap-2.5">
@@ -568,7 +568,7 @@ function Village({ M }: { M: Model }) {
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/50">
           <span className="flex items-center gap-2">
-            <span className="size-2.5" style={{ backgroundColor: ORANGE }} /> latest message flagged by Jev
+            <span className="size-2.5" style={{ backgroundColor: ORANGE }} /> latest message flagged by System One
           </span>
           <span className="flex items-center gap-2">
             <span className="h-3 w-px" style={{ backgroundColor: ORANGE }} /> one flagged message

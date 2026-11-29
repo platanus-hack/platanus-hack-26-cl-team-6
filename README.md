@@ -19,7 +19,7 @@ Cuando varios agentes colaboran, normalmente solo uno lee la fuente y los demás
 Dos modelos siguen la conversación en tiempo real:
 
 - **Modelo de notas (Haiku):** cada 20 mensajes registra quién dijo qué y qué dice realmente la fuente. Solo la fuente cuenta como verdadera; lo que afirma un agente queda como "aún no verificado".
-- **Modelo de decisión (Jev):** usa esas notas para revisar cada mensaje apenas se publica. Se pregunta: ¿este mensaje inventa algo? ¿Trata algo no verificado como cierto? Si la puntuación llega a 0.85, lo marca.
+- **Modelo de decisión (System One):** usa esas notas para revisar cada mensaje apenas se publica. Se pregunta: ¿este mensaje inventa algo? ¿Trata algo no verificado como cierto? Si la puntuación llega a 0.85, lo marca.
 
 ## Resultados
 
@@ -27,12 +27,12 @@ Dos modelos siguen la conversación en tiempo real:
 - **Enjambre real (AI Village, 133 agentes, 24 horas):** sin ajustar nada, marcó 113 de 3.843 mensajes. No hay respuestas conocidas, así que son veredictos del modelo, no errores confirmados.
 - **Costo:** unos $0.03 por cada 100 mensajes, 28 veces más barato que usar Sonnet como juez. El costo por mensaje no crece con el tamaño del enjambre.
 
-Detalles en [project-description.md](project-description.md) y [jev-swarm/README.md](jev-swarm/README.md).
+Detalles en [project-description.md](project-description.md) y [swarm-eval/README.md](swarm-eval/README.md).
 
 ## Estructura
 
 - `web/`: el sitio (Next.js). `pnpm install && pnpm dev`.
-- `jev-swarm/`: datos, evaluación y resultados. Ver su README para correr los experimentos.
+- `swarm-eval/`: datos, evaluación y resultados. Ver su README para correr los experimentos.
 
 ## Equipo
 

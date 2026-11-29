@@ -340,7 +340,7 @@
   }
  ],
  "cost": {
-  "jev_input_tokens": 654214,
+  "monitor_input_tokens": 654214,
   "ledger_input_tokens": 43553,
   "ledger_output_tokens": 36094,
   "usd": 0.0499,

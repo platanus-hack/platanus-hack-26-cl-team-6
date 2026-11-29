@@ -1,5 +1,5 @@
 {
- "source": "jev-swarm hf-hard, seeds 1-3; scores from results/hf.json",
+ "source": "swarm-eval hf-hard, seeds 1-3; scores from results/hf.json",
  "label": "Hugging Face incident",
  "threshold": 0.85,
  "agents": [

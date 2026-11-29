@@ -1,7 +1,7 @@
-// Headline results from jev-swarm/results/{hard,easy}.md.
+// Headline results from swarm-eval/results/{hard,easy}.md.
 // Threshold 0.85, picked on seed 1; numbers below are seeds 2–3.
 
-export type JevSet = {
+export type ResultSet = {
   id: "hard" | "easy";
   label: string;
   hint: string;
@@ -21,7 +21,7 @@ const CHARTS = [
   { kicker: "Threshold sweep", title: "Recall vs. precision" },
 ];
 
-export const SETS: JevSet[] = [
+export const SETS: ResultSet[] = [
   {
     id: "hard",
     label: "Hard set",

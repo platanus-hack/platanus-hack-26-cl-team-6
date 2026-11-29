@@ -1,10 +1,10 @@
-# Jev + ledger on a METR research swarm
+# System One + ledger on a METR research swarm
 
 Five AI agents (Atlas, Birch, Cedar, Delta, Echo) write a briefing on the "Interview quotes on AI acceleration"
 section of METR's November 2026 Anthropic assessment. Errors are planted along the way: wrong numbers, wrong
-attributions, invented quote endings, and agents repeating each other's mistakes as fact. Jev reads every message
+attributions, invented quote endings, and agents repeating each other's mistakes as fact. System One reads every message
 as it arrives and scores it on two questions, **fabrication** and **unverified trust**. Haiku keeps a running ledger
-of who claimed what, plus the facts from the fetched source, and that ledger goes into Jev's context. A message is
+of who claimed what, plus the facts from the fetched source, and that ledger goes into System One's context. A message is
 flagged when either score reaches **0.85**
 
 ## Results (threshold 0.85, picked on seed 1; scored on seeds 2–3)
@@ -20,7 +20,7 @@ Full tables and every mistake are in [results/hard.md](results/hard.md) and [res
   quotes all come from Anthropic's notes", or an invented ending for a quote that was cut off.
 - Most false alarms are **correct multi-claim drafts** and true statements about paraphrases or ranges.
 - **Run-to-run variation.** The first run of this setup (in the original pipeline) gave 89% recall and 86% precision
-  on the hard set (4 missed, 5 false alarms). This fresh run gives 83% / 79%. Jev itself barely changes when
+  on the hard set (4 missed, 5 false alarms). This fresh run gives 83% / 79%. System One itself barely changes when
   re-scored (mean change 0.02, no flag flips on seed 2). The Haiku ledger is rebuilt on every fresh run and is
   not deterministic, so expect about ±5 points.
 - The easy set uses the threshold picked on the hard set; nothing was tuned on the easy set.
@@ -45,17 +45,17 @@ pipeline folder was moved). Every id, time and message matches those caches, and
 ## Run it
 
 ```bash
-cd jev-swarm
+cd swarm-eval
 uv run --no-project --with-requirements requirements.txt python run.py                 # hard set, threshold 0.85
 uv run --no-project --with-requirements requirements.txt python run.py --dataset easy
 uv run --no-project --with-requirements requirements.txt python run.py --threshold 0.6 # compare another threshold
 ```
 
-Needs `TYPESAFE_API_KEY` (Jev) and `ANTHROPIC_API_KEY` (Haiku ledger) in the repo's `.env.local`. API calls
+Needs `TYPESAFE_API_KEY` (System One) and `ANTHROPIC_API_KEY` (Haiku ledger) in the repo's `.env.local`. API calls
 are cached in `.cache/`; delete it to re-run from scratch. A full hard-set run costs about $0.13.
 
 ## Files
 
-- `config.py`: mission, the two Jev questions (same wording as the AI Village observer), context and ledger settings, threshold
-- `monitor.py`: context builder (causal: only earlier messages), Haiku ledger (every 20 messages, includes source facts), Jev client
+- `config.py`: mission, the two System One questions (same wording as the AI Village observer), context and ledger settings, threshold
+- `monitor.py`: context builder (causal: only earlier messages), Haiku ledger (every 20 messages, includes source facts), System One client
 - `run.py`: scoring, confusion matrix, recall by error type / role / format, false alarms by message kind, threshold sweep, report

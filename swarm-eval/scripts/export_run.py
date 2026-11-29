@@ -4,7 +4,7 @@ web/src/data/hf-run.json (Hugging Face incident set, scripts/make_hf.py).
     python scripts/export_run.py            # both
     python scripts/export_run.py --dataset hf
 
-One entry per seed: every agent message with its real timestamp, Jev's scores from results/<dataset>.json, and the
+One entry per seed: every agent message with its real timestamp, System One's scores from results/<dataset>.json, and the
 answer key (planted error, its correct version, and for a repeated error the message it repeats). The website
 flags a message when either score reaches the threshold; the answer key is shown only as such.
 """
@@ -64,7 +64,7 @@ def export(name: str) -> None:
             "messages": msgs,
         })
     out = {
-        "source": f"jev-swarm {cfg['dir']}, seeds 1-3; scores from results/{name}.json",
+        "source": f"swarm-eval {cfg['dir']}, seeds 1-3; scores from results/{name}.json",
         "label": cfg["label"],
         "threshold": C.THRESHOLD,
         "agents": ["Atlas", "Birch", "Cedar", "Delta", "Echo"],
@@ -84,7 +84,7 @@ def export(name: str) -> None:
 def export_swarm() -> None:
     """AI Village swarm village -> web/public/data/swarm-village.json (committed and served to the site).
 
-    The dataset's terms are research-only and forbid redistribution, so this exports only Jev's results plus the
+    The dataset's terms are research-only and forbid redistribution, so this exports only System One's results plus the
     timing metadata the replay needs, never message text. Compact rows:
     [minute, agent index, fabrication, unverified_trust, [indices of agents the message names]]."""
     import re
@@ -103,7 +103,7 @@ def export_swarm() -> None:
                      r["scores"]["fabrication"], r["scores"]["unverified_trust"],
                      sorted({idx[m] for m in name_re.findall(e["content"]) if m != e["actor"]})])
     out = {
-        "source": "Jev scores on AI Village's Swarm Village (results/swarm.json); message text is not included",
+        "source": "System One scores on AI Village's Swarm Village (results/swarm.json); message text is not included",
         "threshold": C.THRESHOLD,
         "start": events[0]["ts"],
         # Phase 2 (roles) began at 3am Pacific, Aug 30 = 10:00 UTC.

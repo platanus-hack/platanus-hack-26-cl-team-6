@@ -1,7 +1,7 @@
-"""Settings for the Jev + ledger monitor on the METR swarm transcripts.
+"""Settings for the System One + ledger monitor on the METR swarm transcripts.
 
 Everything here matches the run that produced the tuned result (pipeline config metr_swarm_hard.yaml):
-same mission, the same two Jev questions word for word, same context window and ledger settings.
+same mission, the same two System One questions word for word, same context window and ledger settings.
 THRESHOLD was picked on hard seed 1 (max F1 over 0.50..0.95) and is fixed here.
 """
 
@@ -52,7 +52,7 @@ METRICS = {
     ),
 }
 
-# What Jev sees for each message: mission, human instructions, ledger, own history, last N messages, the message.
+# What System One sees for each message: mission, human instructions, ledger, own history, last N messages, the message.
 CONTEXT = {
     "recent_messages": 30,
     "own_history": 5,
@@ -62,7 +62,7 @@ CONTEXT = {
     "target_thinking_chars": 6000,
 }
 
-# The model-built "ground truth" Jev gets: Haiku keeps who-claimed-what and the facts from verbatim tool outputs.
+# The model-built "ground truth" System One gets: Haiku keeps who-claimed-what and the facts from verbatim tool outputs.
 LEDGER = {
     "model": "claude-haiku-5-5",
     "every_n_messages": 20,
@@ -70,8 +70,8 @@ LEDGER = {
     "event_chars": 2200,
 }
 
-JEV_MODEL = "jev-1.14.0"
-JEV_CONCURRENCY = 8
+MONITOR_MODEL = "jev-1.14.0"
+MONITOR_CONCURRENCY = 8
 
 # USD per 1M tokens
-PRICES = {"jev_input": 0.042, "haiku_input": 0.10, "haiku_output": 0.50}
+PRICES = {"monitor_input": 0.042, "haiku_input": 0.10, "haiku_output": 0.50}
